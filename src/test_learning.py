@@ -33,15 +33,15 @@ class Learning(unittest.TestCase):
                 self.assertIn(cue, line.lower())
 
     def test_grouping_and_privacy(self):
-        secret = 'private-marker-123'
+        privacy_marker = 'private-marker-123'
         entries = {
-            '1.1': dict(state='open', challenge=dict(decision='accept', reason=secret)),
+            '1.1': dict(state='open', challenge=dict(decision='accept', reason=privacy_marker)),
             '2.1': dict(state='open', challenge=dict(decision='merge', into='1.1'),
                         test=dict(shared_with='1.1', before='fail', after='pass',
-                                  check=secret, before_evidence=secret, after_evidence=secret)),
+                                  check=privacy_marker, before_evidence=privacy_marker, after_evidence=privacy_marker)),
         }
         notes = worksheet(entries, ['N1'])
-        self.assertNotIn(secret, notes)
+        self.assertNotIn(privacy_marker, notes)
         self.assertEqual(notes.count('## 1.1'), 1)
         self.assertNotIn('## 2.1', notes)
         self.assertRegex(notes, r'- 2\.1.*shared.*1\.1')
