@@ -12,12 +12,12 @@ with tempfile.TemporaryDirectory(dir='.') as d:
  print('PASS packaged demo, status, Unicode path and unverified outcome')
 
 # Closed-loop fixture. Execute only these developer-supplied test functions.
-import json, platform, re
+import json, platform, re, runpy
 with tempfile.TemporaryDirectory(dir='.') as d:
     tmp=Path(d)
     root=tmp/'extended'
     source=tmp/'depot.py'
-    source.write_bytes(b"""def forward(events, cursor, send):
+    original = b"""def forward(events, cursor, send):
     for i, item in enumerate(events):
         if i < cursor[0]:
             continue
@@ -27,8 +27,8 @@ with tempfile.TemporaryDirectory(dir='.') as d:
 
 def index(codes):
     return {code:i for i,code in enumerate(codes)}
-""")
-    original=source.read_bytes()
+"""
+    source.write_bytes(original)
     def run(op,*args):
         subprocess.run([exe,op,*args],check=True)
     def submit(doc):
@@ -66,7 +66,7 @@ def index(codes):
     doc['additions']=[retry]
     submit(doc)
     candidate=root/'03-repair/candidate/depot.py'
-    candidate.write_bytes(b"""def forward(events, cursor, send):
+    repaired = b"""def forward(events, cursor, send):
     for i, item in enumerate(events):
         if i < cursor[0]:
             continue
@@ -78,11 +78,18 @@ def index(codes):
     for i,code in enumerate(codes):
         positions.setdefault(code,i)
     return positions
-""")
+"""
+    candidate.write_bytes(repaired)
     run('ready',root)
-    def observe(path):
-        api={}
-        exec(path.read_bytes(),api)
+    def observe(path, expected):
+        # Test the exact workspace bytes without executing from the workspace.
+        data = path.read_bytes()
+        if data != expected:
+            raise ValueError(f"Unexpected fixture contents in {path.name}")
+        with tempfile.TemporaryDirectory(dir=tmp) as scratch:
+            fixture = Path(scratch) / "depot.py"
+            fixture.write_bytes(data)
+            api = runpy.run_path(str(fixture))
         seen=[]
         api['forward']([b''],[0],seen.append)
         cursor=[0]
@@ -106,7 +113,7 @@ def index(codes):
         assert ordinary == [b'y'] and position == [1]
         old=api['index'](['a','a'])['a']
         return {'1.1':seen==[b''],'2.1':len(seen)==1,'1.2':old==0,'3.1':retry_ok}
-    before,after=observe(source),observe(candidate)
+    before,after=observe(source, original), observe(candidate, repaired)
     assert not any(before.values()) and all(after.values())
     doc=template('03-tests')
     assert doc['tests'].keys()==before.keys()
