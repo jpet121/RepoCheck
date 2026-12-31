@@ -1,0 +1,13 @@
+{
+  "scope": "Apply only relevant checks. Group consequences by cause. Keep uncertainties distinct.",
+  "checks": [
+    "Launcher coverage is required in every review. Start limits with 'Launchers' and list each intended platform, entry path and status (present, missing, broken, unverified or not needed) with a reason. Identify intended users and supported systems from project evidence. For a library, CLI or service with an appropriate entry point, explain why no separate launcher is needed. Flag incomplete snapshots or unclear platform support as unverified.",
+    "For user-facing apps and standalone workflows check for an obvious launch path on each target, e.g. Start.sh or desktop entry on Linux, Start.cmd or executable on Windows, Start.command or app bundle on macOS. Accept equivalent native launchers. Compare README, source and shipped contents. Trace target files, prerequisites, working directory, quoted paths with spaces, execute permissions where recorded, visible errors and shutdown. Check that the quick start names the actual launcher.",
+    "Report confirmed missing, broken or undocumented launchers as findings. For an absent file cite an existing line establishing the launch requirement and name the missing path in the cause. Propose a native launch from outside a fresh copy in a path with spaces, verify the intended app opens and exits cleanly. Keep static inspection separate from observed execution. Never run project code during review.",
+    "Trace ordinary and boundary inputs through documented operations. Compare accepted representations and round trips.",
+    "Trace state, ownership, failure paths, pending work and observable side effects when a step ends early.",
+    "Identify repeated work and resource growth. Consider costs hidden inside library operations. Give a scaling workload and expected growth.",
+    "Remove redundant work and duplicate branches only when behavior is preserved. Protect necessary complexity.",
+    "Challenge proposed repairs with existing tests. State an observable passing condition per cause."
+  ]
+}

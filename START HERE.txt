@@ -1,0 +1,64 @@
+RepoCheck 1.0.0                                  Windows and Linux
+==================================================================
+
+Extract the whole archive. Open dist/RepoCheck.exe on Windows or
+dist/RepoCheck on Linux. Keep _internal beside the executable.
+
+FIRST LOOK  |  No project or internet connection needed
+
+Select Try example and choose a parent folder. RepoCheck creates a
+demo workspace. Read Report, then Debug and Learn. The issue stays
+open because the example contains simulated evidence. Select Home
+to start your own review.
+
+START A REVIEW
+
+1. Choose a folder, file or ZIP, or paste a public GitHub repository
+   URL. Enter paths without quotes. Review focus is optional. Try
+   "Check whether a cancelled export leaves a partial file."
+
+2. Leave Extended review off for a standard review. Turn it on if
+   you need a second, independent assessment before the challenge.
+
+3. Select Create workspace and choose a parent folder outside the
+   source. RepoCheck creates a dated folder there. Keep that folder
+   together. Resume review opens the folder containing 01-review.
+
+WORK WITH A REVIEWER
+
+Use a human reviewer or your own AI assistant. RepoCheck does not
+supply a model. Inspect files, including hidden files, for secrets
+before sharing. Never send the whole workspace.
+
+Read the guidance above the tabs at each step. Copy tab copies only
+the visible tab's text. Provide the listed files separately. Save
+replies outside the workspace. Use Import JSON for a file or Paste
+response for raw JSON without Markdown fences.
+
+For a blind second review, start a fresh session. Copy the new
+Instructions and attach only source/, catalogue-v0.5.md and
+assessment.json from 01-review. Do not send the first prompt or the
+01-independent folder. Its input.json contains the first reply.
+
+REPAIR AND VERIFY
+
+Check challenge decisions and additions before importing them.
+If a report appears, the review is finished. Otherwise read Repair
+plan. Make authorized edits only in 03-repair/candidate.
+
+Ready to test records the candidate. Leave it unchanged afterwards.
+Run identical checks on disposable copies of the original snapshot
+and candidate in a suitable test environment. Use Fill template to
+record observations. Enter not-run for skipped checks and explain
+why. Ask a fresh reviewer to reassess the evidence.
+
+If you cannot complete repairs, Leave open ends the review with
+unresolved work. Read Report for remaining issues and limits.
+RepoCheck does not certify a release.
+
+IF INTERRUPTED
+
+Resume review with the same RepoCheck version and operating system.
+Choose Check files before retrying. If a step was saved, continue
+from the displayed step. If 01-review never finished, create a new
+workspace. See README.md for recovery, sharing and CLI instructions.
